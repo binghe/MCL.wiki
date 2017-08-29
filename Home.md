@@ -21,12 +21,12 @@ To build a new version of MCL:
 
 After installing Git, download a clone of the repository using the Terminal (or your Git GUI of choice):
 
-`$ git clone https://github.com/binghe/rmcl.git rmcl`
+`$ git clone https://github.com/binghe/mcl.git mcl`
 
 Next, execute the post-checkout in the repository clone:
 
 ```
-$ cd rmcl
+$ cd mcl
 $ sh post-checkout.sh
 ```
 
