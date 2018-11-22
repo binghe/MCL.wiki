@@ -66,7 +66,7 @@ In case you just cannot run `ppc-boot` in next step - it crashes without loading
 ```
 $ cd pmcl/OSX
 $ make
-$ cp pmcl-OSX-kernel ../..
+$ make install
 ```
 
 # Run the Bootstrapping Image
