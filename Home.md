@@ -12,10 +12,11 @@ To build a new version of MCL:
 
 1. Download the repository.
 2. Compile the source code.
-3. Build a ppc-boot bootstrapping application.
-4. Load the rest of the compiled sources.
-5. Save the new application.
-6. Gather the distribution.
+3. (optionally) rebuild `pmcl-OSX-kernel`.
+4. Build a ppc-boot bootstrapping application.
+5. Load the rest of the compiled sources.
+6. Save the new application.
+7. Gather the distribution.
 
 # Download the Repository
 
@@ -58,13 +59,34 @@ Quit the PPCCL application:
 
 `? (quit)`
 
+# Rebuild `pmcl-OSX-kernel` (optional)
+
+In case you just cannot run `ppc-boot` in next step - it crashes without loading any fasls. The problem may be resolved by rebuilding `pmcl-OSX-kernel`, because `ppc-boot` internally calls `pmcl-OSX-kernel`. Xcode 3.x or earlier version is required here:
+
+```
+$ cd pmcl/OSX
+$ make
+$ cp pmcl-OSX-kernel ../..
+```
+
 # Run the Bootstrapping Image
 
 Launch ppc-boot to get a menu and a Listener:
 
 `$ open ./ppc-boot`
 
-**If you have problems launching ppc-boot from the Terminal, start it from the Finder by double-clicking the ppc-boot file. Alternatively use `/System/Library/Frameworks/Carbon.framework/Versions/A/Support/LaunchCFMApp ./ppc-boot` from the Terminal. If ppc-boot still doesn't run, transfer the repository to a another Intel Mac (alternatively a PPC with OSX 10.4 or newer), then open `./PPCCL` and rebuild the bootstrapping image before continuing. The current suspicion is that Apple's Developer tools with Xcode 4 is a potential culprit (building a running ppc-boot is verified to succeed on an Intel Mac with OSX 10.6.7 and Xcode 3.2 yet fails on another Intel Mac with the same OSX version but Xcode 4.0.1) - please share if you have evidence to the contrary.**
+**If you have problems launching ppc-boot from the Terminal, start it from the Finder by double-clicking the ppc-boot file. Alternatively use
+
+```
+/System/Library/Frameworks/Carbon.framework/Versions/A/Support/LaunchCFMApp ./ppc-boot
+```
+
+(Above command works on Mac OS X 10.5; in Mac OS X 10.6, it seems that full path of `ppc-boot` is required, otherwise you get the following error message: (-2856 stands for "Resource fork could not be opened.")
+```
+/System/Library/Frameworks/Carbon.framework/Versions/A/Support/LaunchCFMApp[78995] Launch failed with error code -2856 (cfragRsrcForkErr) for application ./ppc-boot
+```
+
+from the Terminal. If ppc-boot still doesn't run, transfer the repository to a another Intel Mac (alternatively a PPC with OSX 10.4 or newer), then open `./PPCCL` and rebuild the bootstrapping image before continuing. The current suspicion is that Apple's Developer tools with Xcode 4 is a potential culprit (building a running ppc-boot is verified to succeed on an Intel Mac with OSX 10.6.7 and Xcode 3.2 yet fails on another Intel Mac with the same OSX version but Xcode 4.0.1) - please share if you have evidence to the contrary.**
 
 Evaluate the following to load the remaining files (you may not be allowed to paste into the ppc-boot Listener, in which case you'll have to type it):
 
